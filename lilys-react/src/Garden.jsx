@@ -44,8 +44,9 @@
         <Verso
             lineas={VERSO}
             porGrupo={2}
-            pausa={4000}
-            fundido={900}
+            esperaInicial={14500}
+            pausa={7500}
+            fundido={1000}
             alTerminar={() => setTerminado(true)}
         />
 
