@@ -6,14 +6,25 @@ export default function Verso({
   porGrupo = 3,
   pausa = 4000,
   fundido = 900,
+  esperaInicial = 0,
   alTerminar,
 }) {
+  const [listo, setListo] = useState(esperaInicial <= 0);
   const [inicio, setInicio] = useState(0);
   const [visible, setVisible] = useState(true);
-  const terminado = inicio >= lineas.length;
+  const terminado = listo && inicio >= lineas.length;
 
   useEffect(() => {
-    if (terminado) return;
+    if (listo || esperaInicial <= 0) {
+      setListo(true);
+      return;
+    }
+    const timerIntro = setTimeout(() => setListo(true), esperaInicial);
+    return () => clearTimeout(timerIntro);
+  }, [listo, esperaInicial]);
+
+  useEffect(() => {
+    if (!listo || terminado) return;
     const ocultar = setTimeout(() => setVisible(false), pausa);
     const cambiar = setTimeout(() => {
       setInicio((i) => i + porGrupo);
@@ -23,13 +34,13 @@ export default function Verso({
       clearTimeout(ocultar);
       clearTimeout(cambiar);
     };
-  }, [inicio, terminado, porGrupo, pausa, fundido]);
+  }, [listo, inicio, terminado, porGrupo, pausa, fundido]);
 
   useEffect(() => {
     if (terminado) alTerminar?.();
-  }, [terminado]);
+  }, [terminado, alTerminar]);
 
-  if (terminado) return null;
+  if (!listo || terminado) return null;
 
   return (
     <blockquote
