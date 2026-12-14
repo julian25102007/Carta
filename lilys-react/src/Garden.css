@@ -10,7 +10,7 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;      /* la imagen completa, sin recortar flores */
+    object-fit: contain; /* la imagen completa, sin recortar flores */
     object-position: center;
     animation: sway 9s ease-in-out infinite alternating;
     }
@@ -36,6 +36,79 @@
     animation: fade-in 2.6s ease forwards;
     }
 
+    /* Botón centrado con diseño de carta / sobre */
+    .garden__btn-carta {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 195px;
+    padding: 16px 28px;
+
+    background: linear-gradient(180deg, #fffaf0 0%, #f4ead5 100%);
+    color: #3b262d;
+    border: 1px solid #d8c3a5;
+    border-radius: 10px;
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.65),
+        0 0 0 5px rgba(247, 214, 227, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: normal;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+
+    animation: carta-entrar 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    /* Solapa superior estilo sobre */
+    .garden__btn-carta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 18px;
+    border-radius: 10px 10px 0 0;
+    background: linear-gradient(135deg, rgba(181, 72, 105, 0.16), rgba(181, 72, 105, 0.04));
+    border-bottom: 1px dashed rgba(138, 79, 98, 0.35);
+    pointer-events: none;
+    }
+
+    /* Sello / ícono de carta */
+    .garden__btn-carta::after {
+    content: "✉";
+    font-size: 1.15rem;
+    color: #b54869;
+    transition: transform 0.25s ease;
+    }
+
+    .garden__btn-carta:hover {
+    transform: translate(-50%, calc(-50% - 4px)) scale(1.03);
+    background: linear-gradient(180deg, #ffffff 0%, #f7efe0 100%);
+    box-shadow:
+        0 16px 36px rgba(0, 0, 0, 0.75),
+        0 0 24px rgba(247, 214, 227, 0.35);
+    }
+
+    .garden__btn-carta:hover::after {
+    transform: translateX(2px) rotate(-6deg);
+    }
+
+    .garden__btn-carta:active {
+    transform: translate(-50%, -50%) scale(0.98);
+    }
+
     @keyframes sway {
     from {
         transform: translateY(-4px) rotate(-0.3deg);
@@ -51,9 +124,21 @@
     }
     }
 
+    @keyframes carta-entrar {
+    from {
+        opacity: 0;
+        transform: translate(-50%, calc(-50% + 14px)) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    }
+
     @media (prefers-reduced-motion: reduce) {
     .garden__img,
-    .garden__verse p {
+    .garden__verse p,
+    .garden__btn-carta {
         animation: none;
         opacity: 1;
     }
