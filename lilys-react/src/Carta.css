@@ -1,0 +1,35 @@
+.carta {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: #000;
+  color: #f7d6e3;
+  overflow: auto;
+}
+
+.carta__hoja {
+  max-width: 36rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1rem, 3.8vw, 1.3rem);
+  line-height: 1.9;
+}
+
+.carta__hoja p {
+  margin: 0 0 1em;
+}
+
+.carta__volver {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5rem 1.2rem;
+  border: 1px solid #f7d6e3;
+  border-radius: 999px;
+  background: transparent;
+  color: #f7d6e3;
+  font: italic 1rem Georgia, "Times New Roman", serif;
+  cursor: pointer;
+}
