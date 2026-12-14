@@ -33,7 +33,7 @@
     .garden__verse p {
     margin: 0 0 0.4em;
     opacity: 0;
-    animation: fade-in 2.6s ease forwards;
+    animation: fade-in 0.35s ease forwards;
     }
 
     /* Botón centrado con diseño de carta / sobre */

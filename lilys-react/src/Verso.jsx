@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./Verso.css";
 
 export default function Verso({
@@ -12,6 +12,8 @@ export default function Verso({
   const [listo, setListo] = useState(esperaInicial <= 0);
   const [inicio, setInicio] = useState(0);
   const [visible, setVisible] = useState(true);
+  const notificadoRef = useRef(false);
+
   const terminado = listo && inicio >= lineas.length;
 
   useEffect(() => {
@@ -19,17 +21,26 @@ export default function Verso({
       setListo(true);
       return;
     }
-    const timerIntro = setTimeout(() => setListo(true), esperaInicial);
+
+    const timerIntro = setTimeout(() => {
+      setListo(true);
+    }, esperaInicial);
+
     return () => clearTimeout(timerIntro);
   }, [listo, esperaInicial]);
 
   useEffect(() => {
     if (!listo || terminado) return;
-    const ocultar = setTimeout(() => setVisible(false), pausa);
+
+    const ocultar = setTimeout(() => {
+      setVisible(false);
+    }, pausa);
+
     const cambiar = setTimeout(() => {
       setInicio((i) => i + porGrupo);
       setVisible(true);
     }, pausa + fundido);
+
     return () => {
       clearTimeout(ocultar);
       clearTimeout(cambiar);
@@ -37,7 +48,10 @@ export default function Verso({
   }, [listo, inicio, terminado, porGrupo, pausa, fundido]);
 
   useEffect(() => {
-    if (terminado) alTerminar?.();
+    if (terminado && !notificadoRef.current) {
+      notificadoRef.current = true;
+      alTerminar?.();
+    }
   }, [terminado, alTerminar]);
 
   if (!listo || terminado) return null;
@@ -48,7 +62,7 @@ export default function Verso({
       style={{ "--fundido": `${fundido}ms` }}
     >
       {lineas.slice(inicio, inicio + porGrupo).map((linea, k) => (
-        <p key={k}>{linea}</p>
+        <p key={`${inicio}-${k}`}>{linea}</p>
       ))}
     </blockquote>
   );
