@@ -1,7 +1,8 @@
 .musica-btn {
   position: fixed;
   right: 12px;
-  bottom: 12px;
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 10;
   width: 40px;
   height: 40px;
@@ -19,13 +20,13 @@
 }
 
 .musica-btn:hover {
-  transform: scale(1.06);
+  transform: translateY(-50%) scale(1.06);
   background: rgba(181, 72, 105, 0.3);
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), 0 0 12px rgba(247, 214, 227, 0.25);
 }
 
 .musica-btn:active {
-  transform: scale(0.96);
+  transform: translateY(-50%) scale(0.96);
 }
 
 .musica-btn:focus-visible {
@@ -40,6 +41,6 @@
 
   .musica-btn:hover,
   .musica-btn:active {
-    transform: none;
+    transform: translateY(-50%);
   }
 }
