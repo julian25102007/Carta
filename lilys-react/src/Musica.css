@@ -1,0 +1,22 @@
+.musica-btn {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #f7d6e3;
+  background: rgba(0, 0, 0, 0.6);
+  color: #f7d6e3;
+  font-size: 13px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.musica-btn:focus-visible {
+  outline: 2px solid #f7d6e3;
+  outline-offset: 3px;
+}
