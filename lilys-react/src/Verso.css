@@ -1,0 +1,13 @@
+.garden__verse.verso {
+  transition: opacity var(--fundido, 900ms) ease;
+}
+
+.garden__verse.verso--oculto {
+  opacity: 0;
+}
+
+/* Quita el fundido de entrada por línea que tenía Garden.css: el ciclo lo controla Verso. */
+.garden__verse.verso p {
+  opacity: 1;
+  animation: none;
+}

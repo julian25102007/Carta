@@ -1,7 +1,9 @@
 import floresImg from "./assets/flores.png";
 import Musica from "./Musica";
+import Verso from "./Verso";
 import "./Garden.css";
 
+// Agrega aquí tus líneas (6 o más para que el ciclo se vea completo).
 const VERSO = [
   "Entre las flores que cuelgan del verano",
   "guardo una canción que todavía no termina.",
@@ -19,13 +21,7 @@ export default function Garden() {
         aria-hidden="true"
       />
 
-      <blockquote className="garden__verse">
-        {VERSO.map((linea, i) => (
-          <p key={i} style={{ animationDelay: `${i * 0.7}s` }}>
-            {linea}
-          </p>
-        ))}
-      </blockquote>
+      <Verso lineas={VERSO} porGrupo={3} pausa={4000} fundido={900} />
 
       <Musica src="/musica.mp3" volumen={0.4} />
     </main>
