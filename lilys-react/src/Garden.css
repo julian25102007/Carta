@@ -15,6 +15,37 @@
     animation: sway 9s ease-in-out infinite alternating;
     }
 
+    /* Título inicial al cargar la página */
+    .garden__header {
+    position: absolute;
+    top: clamp(24px, 6vh, 56px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    width: min(92%, 38rem);
+    text-align: center;
+    pointer-events: none;
+    animation: fade-in 0.5s ease forwards;
+    }
+
+    .garden__title {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.2rem, 3.8vw, 2rem);
+    font-weight: 600;
+    color: #f7d6e3;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+    }
+
+    .garden__subtitle {
+    margin: 0.25rem 0 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+    color: rgba(247, 214, 227, 0.82);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+
     .garden__verse {
     position: absolute;
     top: 50%;
@@ -28,6 +59,7 @@
     font-size: clamp(0.95rem, 4vw, 1.5rem);
     line-height: 1.8;
     color: #f7d6e3;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
     }
 
     .garden__verse p {
@@ -137,6 +169,7 @@
 
     @media (prefers-reduced-motion: reduce) {
     .garden__img,
+    .garden__header,
     .garden__verse p,
     .garden__btn-carta {
         animation: none;
