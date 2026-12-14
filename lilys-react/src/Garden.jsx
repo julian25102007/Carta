@@ -1,3 +1,4 @@
+    import { useState } from "react";
     import floresImg from "./assets/flores.png";
     import Musica from "./Musica";
     import Verso from "./Verso";
@@ -28,7 +29,9 @@
     ];
     const VERSO = Object.values(locales)[0]?.VERSO ?? VERSO_EJEMPLO;
 
-    export default function Garden() {
+    export default function Garden({ onLeer }) {
+    const [terminado, setTerminado] = useState(false);
+
     return (
         <main className="garden">
         <img
@@ -38,7 +41,23 @@
             aria-hidden="true"
         />
 
-        <Verso lineas={VERSO} porGrupo={2} pausa={4000} fundido={900} />
+        <Verso
+            lineas={VERSO}
+            porGrupo={2}
+            pausa={4000}
+            fundido={900}
+            alTerminar={() => setTerminado(true)}
+        />
+
+        {terminado && (
+            <button
+            type="button"
+            className="garden__btn-carta"
+            onClick={onLeer}
+            >
+            Leer carta
+            </button>
+        )}
 
         <Musica src="/musica.mp3" volumen={0.4} />
         </main>
