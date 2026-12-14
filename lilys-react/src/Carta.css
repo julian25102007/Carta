@@ -5,30 +5,140 @@
   display: grid;
   align-items: flex-start;
   justify-items: center;
-  padding: clamp(1.5rem, 5vh, 3rem) 1.5rem 5rem;
-  background: radial-gradient(circle at top, rgba(247, 214, 227, 0.08), #000 65%);
-  color: #f7d6e3;
+  padding: clamp(1.5rem, 4vh, 2.75rem) 1rem 5rem;
   overflow-y: auto;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(247, 214, 227, 0.14), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(181, 72, 105, 0.16), transparent 50%),
+    #090708;
+}
+
+/* Flores sutiles en el fondo para integrar con Garden */
+.carta__bg-flores {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.14;
+  filter: saturate(0.85) blur(1px);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .carta__hoja {
-  width: 100%;
-  max-width: 36rem;
+  position: relative;
+  z-index: 1;
+  width: min(100%, 38rem);
   margin: auto 0;
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 5vw, 3rem);
+  border-radius: 14px;
+  border: 1px solid #e3d3bc;
+  background:
+    radial-gradient(circle at top right, rgba(247, 214, 227, 0.35), transparent 36%),
+    radial-gradient(circle at bottom left, rgba(181, 72, 105, 0.08), transparent 42%),
+    linear-gradient(180deg, #fffcf6 0%, #f7efe0 100%);
+  color: #3a262c;
+  box-shadow:
+    0 22px 55px rgba(0, 0, 0, 0.78),
+    0 0 0 5px rgba(247, 214, 227, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  animation: carta-entrar 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Adorno floral sutil en la esquina superior derecha de la hoja */
+.carta__hoja::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(181, 72, 105, 0.14) 0%, rgba(247, 214, 227, 0.22) 55%, transparent 72%);
+  pointer-events: none;
+}
+
+/* Ramo/detalle sutil en la esquina inferior izquierda */
+.carta__hoja::after {
+  content: "";
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(143, 45, 76, 0.12) 0%, rgba(216, 195, 165, 0.2) 60%, transparent 75%);
+  pointer-events: none;
+}
+
+.carta__encabezado {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding-right: 3.5rem;
+}
+
+.carta__titulo {
+  margin: 0;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1rem, 3.8vw, 1.25rem);
-  line-height: 1.9;
-  text-align: left;
-  animation: carta-aparecer 0.65s ease forwards;
+  font-size: clamp(1.35rem, 3.6vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #6b273c;
 }
 
-.carta__hoja p {
+.carta__flor {
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+  line-height: 1;
+}
+
+.carta__cuerpo {
+  position: relative;
+  z-index: 1;
+}
+
+.carta__cuerpo p {
   margin: 0 0 1.15em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.98rem, 2.5vw, 1.12rem);
+  line-height: 1.8;
+  text-align: left;
+  color: #3a262c;
 }
 
-.carta__hoja p:last-child {
+.carta__cuerpo p:last-child {
   margin-bottom: 0;
+}
+
+.carta__firma {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  padding-left: 4.5rem;
+  border-top: 1px dashed rgba(107, 39, 60, 0.22);
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #5c2537;
+}
+
+.carta__firma span {
   font-style: italic;
+  font-size: 1rem;
+  color: #7d4a5a;
+}
+
+.carta__firma strong {
+  font-style: italic;
+  font-size: 1.2rem;
+  font-weight: 700;
 }
 
 .carta__volver {
@@ -37,20 +147,21 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 35;
-  padding: 0.55rem 1.35rem;
+  padding: 0.55rem 1.4rem;
   border: 1px solid #f7d6e3;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.78);
-  backdrop-filter: blur(4px);
+  background: rgba(15, 10, 13, 0.85);
+  backdrop-filter: blur(6px);
   color: #f7d6e3;
   font: italic 1rem Georgia, "Times New Roman", serif;
   cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
   transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .carta__volver:hover {
   background: #f7d6e3;
-  color: #000;
+  color: #1a0f13;
   transform: translateX(-50%) translateY(-2px);
 }
 
@@ -58,14 +169,14 @@
   transform: translateX(-50%) scale(0.97);
 }
 
-@keyframes carta-aparecer {
+@keyframes carta-entrar {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px) scale(0.98);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
