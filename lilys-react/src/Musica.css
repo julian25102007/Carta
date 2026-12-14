@@ -9,14 +9,37 @@
   place-items: center;
   border-radius: 50%;
   border: 1px solid #f7d6e3;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.65);
   color: #f7d6e3;
   font-size: 13px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.musica-btn:hover {
+  transform: scale(1.06);
+  background: rgba(181, 72, 105, 0.3);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), 0 0 12px rgba(247, 214, 227, 0.25);
+}
+
+.musica-btn:active {
+  transform: scale(0.96);
 }
 
 .musica-btn:focus-visible {
   outline: 2px solid #f7d6e3;
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .musica-btn {
+    transition: none;
+  }
+
+  .musica-btn:hover,
+  .musica-btn:active {
+    transform: none;
+  }
 }
